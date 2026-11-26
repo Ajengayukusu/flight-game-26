@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zephyr Run — Island Mail Flight</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <canvas id="hud"></canvas>
+
+  <div id="menu" class="panel-screen">
+    <div class="card">
+      <p class="kicker">SKYWARD ISLE MAIL SERVICE</p>
+      <h1>ZEPHYR RUN</h1>
+      <p class="lede">Take off from Gullwing Field, thread all <b>8 sky rings</b> in order,
+      then bring the Zephyr home and land on the runway. Mind your fuel, respect the stall,
+      and set her down gently — the mail must arrive dry.</p>
+      <div class="controls-grid">
+        <span><kbd>W</kbd>/<kbd>S</kbd> throttle up / down</span>
+        <span><kbd>&uarr;</kbd>/<kbd>&darr;</kbd> pitch nose down / up</span>
+        <span><kbd>&larr;</kbd>/<kbd>&rarr;</kbd> or <kbd>A</kbd>/<kbd>D</kbd> bank &amp; turn</span>
+        <span><kbd>Space</kbd> wheel brakes (ground)</span>
+        <span><kbd>C</kbd> camera view &middot; <kbd>P</kbd> pause &middot; <kbd>R</kbd> restart</span>
+        <span>Mouse: hold and steer to pitch &amp; bank</span>
+      </div>
+      <button id="start-btn" type="button">Start engine</button>
+      <p class="fine">A silky landing, full rings and fuel to spare earn the big score.</p>
+    </div>
+  </div>
+
+  <div id="end" class="panel-screen hidden">
+    <div class="card">
+      <p class="kicker" id="end-kicker">SORTIE COMPLETE</p>
+      <h1 id="end-title">Mail delivered</h1>
+      <p class="lede" id="end-detail"></p>
+      <table id="end-table"></table>
+      <button id="again-btn" type="button">Fly again</button>
+    </div>
+  </div>
+
+  <div id="paused" class="panel-screen hidden">
+    <div class="card slim">
+      <h1>Paused</h1>
+      <p class="lede">Press <kbd>P</kbd> to resume.</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
